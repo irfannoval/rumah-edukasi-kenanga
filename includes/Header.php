@@ -23,6 +23,26 @@
             box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
             background: linear-gradient(180deg, #00A8E8 0%, #5C9F6B 100%);
         }
+        
+        /* Mobile Sidebar Toggle Fix */
+        @media (max-width: 767.98px) {
+            .sidebar {
+                position: fixed;
+                top: 48px;
+                left: -100%;
+                width: 280px;
+                transition: left 0.3s ease-in-out;
+                z-index: 9999;
+                padding-top: 0;
+            }
+            .sidebar.show {
+                left: 0;
+            }
+            main {
+                margin-left: 0 !important;
+            }
+        }
+        
         .sidebar-sticky {
             position: relative;
             top: 0;
@@ -118,7 +138,7 @@
             top: 10px !important;
             left: 10px !important;
             z-index: 10000 !important;
-            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            background: linear-gradient(135deg, #00A8E8, #5C9F6B) !important;
             color: white !important;
             border: none !important;
             padding: 10px !important;
