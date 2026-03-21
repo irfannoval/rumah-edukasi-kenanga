@@ -2,6 +2,9 @@
 const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('navMenu');
+hamburger.addEventListener("click", function() {
+    navMenu.classList.toggle("active");
+});
 
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
