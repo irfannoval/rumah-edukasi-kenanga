@@ -1,3 +1,10 @@
+<?php
+// Get artikel terbaru
+require_once 'config/config.php';
+$db = new Database();
+$conn = $db->connect();
+$artikel_result = $conn->query("SELECT * FROM artikel WHERE status = 'published' ORDER BY tanggal_publish DESC LIMIT 6");
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -247,6 +254,53 @@
             </div>
         </div>
     </section>
+
+     <!-- ARTIKEL & BERITA SECTION -->
+    <section class="artikel" id="artikel">
+        <div class="section-title">
+            <h2>Artikel & Berita Terbaru</h2>
+            <p>Informasi, Tips, dan Update Kegiatan Rumah Edukasi</p>
+        </div>
+        
+        <div class="artikel-container">
+            <div class="artikel-grid">
+                <?php 
+                if ($artikel_result && $artikel_result->num_rows > 0):
+                    while ($artikel = $artikel_result->fetch_assoc()): 
+                ?>
+                <div class="artikel-card">
+                    <div class="artikel-image">
+                        <?php if ($artikel['gambar'] && file_exists('uploads/artikel/' . $artikel['gambar'])): ?>
+                            <img src="uploads/artikel/<?php echo htmlspecialchars($artikel['gambar']); ?>" 
+                                 alt="<?php echo htmlspecialchars($artikel['judul']); ?>">
+                        <?php else: ?>
+                            <img src="uploads/default_artikel.jpg" alt="Default">
+                        <?php endif; ?>
+                        <div class="artikel-badge"><?php echo htmlspecialchars($artikel['kategori']); ?></div>
+                    </div>
+                    <div class="artikel-content">
+                        <div class="artikel-meta">
+                            <span><i class="bi bi-calendar3"></i> <?php echo date('d M Y', strtotime($artikel['tanggal_publish'])); ?></span>
+                            <span><i class="bi bi-eye"></i> <?php echo $artikel['views']; ?> views</span>
+                        </div>
+                        <h3><?php echo htmlspecialchars($artikel['judul']); ?></h3>
+                        <p><?php echo htmlspecialchars(substr($artikel['excerpt'], 0, 100)); ?>...</p>
+                        <a href="artikel.php?slug=<?php echo htmlspecialchars($artikel['slug']); ?>" class="btn-read-more">
+                            Baca Selengkapnya <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <?php 
+                    endwhile;
+                else:
+                ?>
+                <div class="col-12 text-center">
+                    <p class="text-muted">Belum ada artikel tersedia.</p>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
     
     <!-- INFO SECTION -->
     <section class="info" id="info">
@@ -254,32 +308,31 @@
             <h2>Informasi Umum</h2>
             <p>Semua yang Perlu Anda Ketahui Tentang Rumah Edukasi Kenanga</p>
         </div>
-        
-        <div class="info-container">
-            <div class="info-grid">
-                <div class="info-card">
-                    <div class="info-icon"><i class="bi bi-calendar-event-fill"></i></div>
-                    <h3>Jadwal Pelatihan</h3>
-                    <p>Pelatihan rutin dilaksanakan setiap minggu dengan berbagai topik. Jadwal fleksibel dapat disesuaikan dengan kebutuhan peserta.</p>
-                </div>
-                
-                <div class="info-card">
-                    <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
-                    <h3>Lokasi</h3>
-                    <p>Jl. Sukmajaya, kenanga, Kec. Sindang, kabupaten Indramayu, jawa barat 45226.</p>
-                </div>
-                
-                <div class="info-card">
-                    <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
-                    <h3>Hubungi Kami</h3>
-                    <p>WhatsApp: 0821-1282-5662<br>Jam Operasional: 08:00 - 17:00 WIB</p>
-                </div>
-                
-                <div class="info-card">
-                    <div class="info-icon"><i class="bi bi-gift-fill"></i></div>
-                    <h3>Fasilitas</h3>
-                    <p>Ruang kelas ber-AC, WiFi gratis, komputer & proyektor, area diskusi.</p>
-                </div>
+        <div class="info-grid-centered">
+    <div class="info-card">
+        <div class="info-icon"><i class="bi bi-calendar-event-fill"></i></div>
+        <h3>Jadwal Pelatihan</h3>
+        <p>Pelatihan rutin dilaksanakan setiap minggu dengan berbagai topik. Jadwal fleksibel dapat disesuaikan dengan kebutuhan peserta.</p>
+    </div>
+    
+    <div class="info-card">
+        <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+        <h3>Lokasi</h3>
+        <p>Jl. Sukmajaya, kenanga, Kec. Sindang, kabupaten Indramayu, jawa barat 45226.</p>
+    </div>
+    
+    <div class="info-card">
+        <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+        <h3>Hubungi Kami</h3>
+        <p>WhatsApp: 0821-1282-5662<br>Jam Operasional: 08:00 - 17:00 WIB</p>
+    </div>
+    
+    <div class="info-card">
+        <div class="info-icon"><i class="bi bi-gift-fill"></i></div>
+        <h3>Fasilitas</h3>
+        <p>Ruang kelas ber-AC, WiFi gratis, komputer & proyektor, area diskusi.</p>
+    </div>
+</div>
                 
     </section>
     

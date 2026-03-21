@@ -182,15 +182,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <p class="mb-0">Belum punya akun?</p>
                             <a href="register.php" class="text-decoration-none">Daftar Sekarang</a>
                         </div>
-                        
-                        <hr class="my-3">
-                        
-                        <div class="text-center text-muted small">
-                            <p class="mb-0">Login Demo:</p>
-                            <p class="mb-0">Admin: admin / password</p>
-                            <p class="mb-0">Pengajar: pengajar1 / password</p>
-                            <p class="mb-0">Peserta: peserta1 / password</p>
-                        </div>
                     </div>
                 </div>
             </div>

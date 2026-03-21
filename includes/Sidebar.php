@@ -53,6 +53,11 @@ $role = $_SESSION['role'];
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link <?php echo $current_page == 'artikel.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>admin/artikel.php">
+                    <i class="bi bi-newspaper"></i>Kelola Artikel
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?php echo $current_page == 'laporan.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>admin/laporan.php">
                     <i class="bi bi-file-bar-graph"></i>Laporan
                 </a>
