@@ -93,7 +93,7 @@ $artikel_result = $conn->query("SELECT * FROM artikel WHERE status = 'published'
     <section class="about" id="about">
         <div class="section-title">
             <h2>Tentang Rumah Edukasi Kenanga</h2>
-            <p>Rumah Edukasi Kenanga berdiri pada tahun 2012, bertujuan untuk menjadi wadah berkupulnya para purna migran Indranayu dan sarana belajar mengajar ilmu kewirausahaan, bertujuan untuk menciptakan wirausaha baru, sehingga angka keberangkatan pekerja migran keluar negeri dapat diminimalisir dan menjadi wirausaha mandiri di negeri sendiri.</p>
+            <p>Rumah Edukasi Kenanga berdiri pada tahun 2012, bertujuan untuk menjadi wadah berkupulnya para purna migran Indramayu dan sarana belajar mengajar ilmu kewirausahaan, bertujuan untuk menciptakan wirausaha baru, sehingga angka keberangkatan pekerja migran keluar negeri dapat diminimalisir dan menjadi wirausaha mandiri di negeri sendiri.</p>
         </div>
         
         <div class="about-container">
@@ -324,7 +324,7 @@ $artikel_result = $conn->query("SELECT * FROM artikel WHERE status = 'published'
     <div class="info-card">
         <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
         <h3>Hubungi Kami</h3>
-        <p>WhatsApp: 0821-1282-5662<br>Jam Operasional: 08:00 - 17:00 WIB</p>
+        <p>WhatsApp: 0831-6765-7000<br>Jam Operasional: 08:00 - 17:00 WIB</p>
     </div>
     
     <div class="info-card">

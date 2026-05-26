@@ -262,6 +262,7 @@ include '../includes/header.php';
                             <tbody>
                                 <?php 
                                 $no = 1;
+                                $modal_html = '';
                                 while ($row = $materi_result->fetch_assoc()): 
                                 ?>
                                 <tr>
@@ -299,7 +300,9 @@ include '../includes/header.php';
                                         </a>
                                     </td>
                                 </tr>
-                                
+                                <?php 
+                                    ob_start();
+                                ?>
                                 <!-- Modal Detail -->
                                 <div class="modal fade modal-modern" id="detailModal<?php echo $row['id']; ?>" tabindex="-1">
                                     <div class="modal-dialog">
@@ -350,9 +353,12 @@ include '../includes/header.php';
                                         </div>
                                     </div>
                                 </div>
-                                <?php endwhile; ?>
+                                <?php
+                                    $modal_html .= ob_get_clean();
+                                endwhile; ?>
                             </tbody>
                         </table>
+                        <?php echo $modal_html; ?>
                     </div>
                 </div>
             </div>

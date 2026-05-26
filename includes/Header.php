@@ -131,40 +131,7 @@
             margin-left: 0 !important;
         }
         
-        /* Hamburger button */
-        .mobile-menu-toggle {
-            display: flex !important;
-            position: fixed !important;
-            top: 10px !important;
-            left: 10px !important;
-            z-index: 10000 !important;
-            background: linear-gradient(135deg, #00A8E8, #5C9F6B) !important;
-            color: white !important;
-            border: none !important;
-            padding: 10px !important;
-            border-radius: 8px !important;
-            width: 44px !important;
-            height: 44px !important;
-            align-items: center !important;
-            justify-content: center !important;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
-        }
-        
-        /* Overlay */
-        .sidebar-overlay {
-            display: none !important;
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            background: rgba(0,0,0,0.6) !important;
-            z-index: 9998 !important;
-        }
-        
-        .sidebar-overlay.show {
-            display: block !important;
-        }
+
         
         /* Navbar padding */
         .navbar {

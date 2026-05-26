@@ -142,7 +142,216 @@ include '../includes/header.php';
                     </div>
                 </div>
             </div>
-        </main>
+        
+<style>
+/* ========== RESPONSIVE MOBILE ========== */
+@media (max-width: 768px) {
+    main.col-md-9,
+    main.ms-sm-auto,
+    main.col-lg-10 {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        padding-top: 20px !important;
+    }
+    
+    .page-header {
+        padding: 20px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .page-header h1 {
+        font-size: 1.5rem !important;
+    }
+    
+    .page-header .breadcrumb {
+        font-size: 0.85rem !important;
+    }
+    
+    .modern-card {
+        margin-bottom: 15px !important;
+        border-radius: 12px !important;
+    }
+    
+    .modern-card .card-header {
+        padding: 15px !important;
+        font-size: 0.95rem !important;
+    }
+    
+    .modern-card .card-body {
+        padding: 15px !important;
+    }
+    
+    .modern-table {
+        font-size: 0.85rem !important;
+    }
+    
+    .modern-table th,
+    .modern-table td {
+        padding: 10px 8px !important;
+    }
+    
+    .modern-table .btn {
+        font-size: 0.75rem !important;
+        padding: 4px 8px !important;
+    }
+    
+    .btn {
+        font-size: 0.85rem !important;
+        padding: 8px 16px !important;
+    }
+    
+    .btn-modern-primary,
+    .btn-modern-success,
+    .btn-modern-danger,
+    .btn-modern-warning {
+        padding: 8px 16px !important;
+        font-size: 0.85rem !important;
+    }
+    
+    .form-label {
+        font-size: 0.9rem !important;
+    }
+    
+    .form-control,
+    .form-select {
+        font-size: 0.9rem !important;
+        padding: 8px 12px !important;
+    }
+    
+    .modal-dialog {
+        margin: 10px !important;
+    }
+    
+    .modal-content {
+        border-radius: 12px !important;
+    }
+    
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 15px !important;
+    }
+    
+    .badge {
+        font-size: 0.75rem !important;
+        padding: 4px 8px !important;
+    }
+    
+    .stat-card .card-body {
+        padding: 20px !important;
+    }
+    
+    .stat-card h2 {
+        font-size: 2rem !important;
+    }
+    
+    .stat-card p {
+        font-size: 0.85rem !important;
+    }
+    
+    .icon-box {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.5rem !important;
+    }
+    
+    .alert {
+        font-size: 0.9rem !important;
+        padding: 12px !important;
+    }
+    
+    .pagination {
+        font-size: 0.85rem !important;
+    }
+    
+    .quick-action-btn {
+        padding: 15px !important;
+        margin-bottom: 10px;
+    }
+    
+    .quick-action-btn i {
+        font-size: 2rem !important;
+    }
+    
+    .quick-action-btn p {
+        font-size: 0.85rem !important;
+    }
+    
+    .activity-item {
+        padding: 12px !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .activity-item h6 {
+        font-size: 0.9rem !important;
+    }
+    
+    .activity-item small {
+        font-size: 0.75rem !important;
+    }
+    
+    .empty-state {
+        padding: 40px 15px !important;
+    }
+    
+    .empty-state i {
+        font-size: 3rem !important;
+    }
+    
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .card-img-top {
+        height: 150px !important;
+    }
+    
+    .list-group-item {
+        padding: 10px 12px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .nav-tabs {
+        font-size: 0.85rem !important;
+    }
+    
+    .accordion-button {
+        font-size: 0.9rem !important;
+        padding: 12px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header h1 {
+        font-size: 1.3rem !important;
+    }
+    
+    .stat-card h2 {
+        font-size: 1.8rem !important;
+    }
+    
+    .modern-table {
+        font-size: 0.8rem !important;
+    }
+    
+    .modern-table th,
+    .modern-table td {
+        padding: 8px 6px !important;
+    }
+    
+    .btn {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .modal-dialog {
+        margin: 5px !important;
+    }
+}
+</style>
+
+</main>
     </div>
 </div>
 
