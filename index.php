@@ -107,28 +107,28 @@ $artikel_result = $conn->query("SELECT * FROM artikel WHERE status = 'published'
                         <div class="feature-icon"><i class="bi bi-book-fill"></i></div>
                         <div class="feature-text">
                             <h4>Manajemen Keuangan</h4>
-                            <p>Materi terstruktur dan praktis</p>
+                            <p>Proses perencanaan, pengorganisasian, pengendalian, dan pengawasan sumber daya keuangan untuk mencapai tujuan bisnis.</p>
                         </div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-icon"><i class="bi bi-people-fill"></i></div>
                         <div class="feature-text">
                             <h4>Bussines Plen</h4>
-                            <p>Pendampingan personal dari ahli</p>
+                            <p>Dokumen tertulis yang menjelaskan visi, strategi, dan langkah-langkah untuk mencapai tujuan bisnis.</p>
                         </div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-icon"><i class="bi bi-laptop-fill"></i></div>
                         <div class="feature-text">
                             <h4>Digital Marketing</h4>
-                            <p>Belajar kapan saja, dimana saja</p>
+                            <p>Strategi pemasaran menggunakan platform digital (internet, media sosial, email) untuk menjangkau konsumen.</p>
                         </div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-icon"><i class="bi bi-award-fill"></i></div>
                         <div class="feature-text">
                             <h4>Brending Dan Desain</h4>
-                            <p>Diakui oleh industri</p>
+                            <p>Proses membangun identitas dan citra unik bisnis di mata konsumen melalui visual dan komunikasi.</p>
                         </div>
                     </div>
                 </div>
