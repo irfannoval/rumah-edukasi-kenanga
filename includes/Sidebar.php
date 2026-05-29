@@ -58,6 +58,11 @@ $role = $_SESSION['role'];
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link <?php echo in_array($current_page, ['quiz.php','quiz_detail.php']) ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>admin/quiz.php">
+                    <i class="bi bi-question-circle"></i>Kelola Quiz
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?php echo $current_page == 'laporan.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>admin/laporan.php">
                     <i class="bi bi-file-bar-graph"></i>Laporan
                 </a>
@@ -84,6 +89,11 @@ $role = $_SESSION['role'];
                     <i class="bi bi-file-earmark-text"></i>Upload Materi
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link <?php echo in_array($current_page, ['quiz.php','quiz_detail.php','quiz_results.php']) ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>pengajar/quiz.php">
+                    <i class="bi bi-question-circle"></i>Kelola Quiz
+                </a>
+            </li>
             
             <?php elseif ($role == 'peserta'): ?>
             <li class="nav-item">
@@ -97,6 +107,11 @@ $role = $_SESSION['role'];
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link <?php echo $current_page == 'pendaftaran.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/pendaftaran.php">
+                    <i class="bi bi-clipboard-plus"></i>Pendaftaran Saya
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?php echo $current_page == 'absensi.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/absensi.php">
                     <i class="bi bi-clipboard-check"></i>Absensi Saya
                 </a>
@@ -104,6 +119,11 @@ $role = $_SESSION['role'];
             <li class="nav-item">
                 <a class="nav-link <?php echo $current_page == 'materi.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/materi.php">
                     <i class="bi bi-file-earmark-text"></i>Materi Pembelajaran
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?php echo in_array($current_page, ['quiz.php','quiz_take.php','quiz_result.php','sertifikat_download.php']) ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/quiz.php">
+                    <i class="bi bi-question-circle"></i>Quiz Kegiatan
                 </a>
             </li>
             <?php endif; ?>
