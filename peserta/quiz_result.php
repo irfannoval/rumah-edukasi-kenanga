@@ -51,6 +51,10 @@ $page_title = 'Hasil Quiz - ' . $quiz['judul'];
 include '../includes/header.php';
 ?>
 
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
+
 <style>
 /* ========== RESPONSIVE MOBILE ========== */
 @media (max-width: 768px) {
@@ -249,35 +253,24 @@ include '../includes/header.php';
         <?php endif; ?>
     </div>
 
-    <!-- Detail Jawaban -->
+    <!-- Detail Jawaban - Simple -->
     <div class="modern-card animate-fade-in" style="animation-delay: 0.2s;">
         <div class="card-header">
-            <h5 class="mb-0"><i class="bi bi-list-check me-2"></i>Detail Jawaban Anda</h5>
+            <h5 class="mb-0"><i class="bi bi-list-check me-2"></i>Ringkasan Jawaban</h5>
         </div>
         <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
             <?php 
             $no = 1;
             while ($response = $responses_q->fetch_assoc()): 
                 $is_correct = $response['is_correct'];
             ?>
-                <div class="answer-item <?php echo $is_correct ? 'correct' : 'wrong'; ?>">
-                    <div>
-                        <strong>Pertanyaan <?php echo $no; ?>:</strong> <?php echo htmlspecialchars($response['pertanyaan']); ?>
-                    </div>
-                    <div class="answer-text">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="small text-muted">Jawaban Anda:</span>
-                                <div><?php echo htmlspecialchars($response['jawaban_dipilih']); ?></div>
-                            </div>
-                            <span class="badge <?php echo $is_correct ? 'bg-success' : 'bg-danger'; ?>">
-                                <i class="bi <?php echo $is_correct ? 'bi-check-circle' : 'bi-x-circle'; ?> me-1"></i>
-                                <?php echo $is_correct ? 'Benar' : 'Salah'; ?>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                <span class="badge <?php echo $is_correct ? 'bg-success' : 'bg-danger'; ?>" style="font-size: 0.8rem; padding: 6px 10px;">
+                    <strong>No. <?php echo $no; ?></strong>
+                    <i class="bi <?php echo $is_correct ? 'bi-check-circle-fill' : 'bi-x-circle-fill'; ?> ms-1" style="font-size: 0.9rem;"></i>
+                </span>
             <?php $no++; endwhile; ?>
+            </div>
         </div>
     </div>
 
@@ -293,5 +286,7 @@ include '../includes/header.php';
         <?php endif; ?>
     </div>
 </main>
+    </div>
+</div>
 
 <?php include '../includes/footer.php'; ?>

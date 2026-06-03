@@ -40,6 +40,43 @@ include '../includes/header.php';
                     <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Daftar Absensi</h5>
                 </div>
                 <div class="card-body">
+                    <style>
+                        .datatable {
+                            font-size: 0.85rem;
+                        }
+                        .datatable th {
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            padding: 0.6rem !important;
+                            white-space: nowrap;
+                        }
+                        .datatable td {
+                            padding: 0.5rem !important;
+                            vertical-align: middle;
+                        }
+                        .datatable .btn {
+                            padding: 0.25rem 0.5rem;
+                            font-size: 0.75rem;
+                        }
+                        .datatable .btn-sm {
+                            padding: 0.25rem 0.4rem;
+                        }
+                        .datatable .btn i {
+                            margin-right: 0.25rem;
+                        }
+                        @media (max-width: 768px) {
+                            .datatable {
+                                font-size: 0.75rem;
+                            }
+                            .datatable th {
+                                font-size: 0.7rem;
+                                padding: 0.4rem !important;
+                            }
+                            .datatable td {
+                                padding: 0.3rem !important;
+                            }
+                        }
+                    </style>
                     <div class="table-responsive">
                         <table class="table table-hover datatable">
                             <thead>
@@ -61,7 +98,7 @@ include '../includes/header.php';
                                 <tr>
                                     <td><?php echo $no++; ?></td>
                                     <td><?php echo format_date($row['tanggal_absen']); ?></td>
-                                    <td><?php echo $row['nama_kegiatan']; ?></td>
+                                    <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis;" title="<?php echo $row['nama_kegiatan']; ?>"><?php echo substr($row['nama_kegiatan'], 0, 20); ?></td>
                                     <td><?php echo format_time($row['waktu_absen']); ?></td>
                                     <td>
                                         <span class="badge bg-<?php echo get_status_badge($row['status_kehadiran']); ?>">
@@ -69,13 +106,13 @@ include '../includes/header.php';
                                         </span>
                                     </td>
                                     <td>
-                                        <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#fotoModal<?php echo $row['id']; ?>">
-                                            <i class="bi bi-image"></i> Lihat
+                                        <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#fotoModal<?php echo $row['id']; ?>" title="Lihat Foto">
+                                            <i class="bi bi-image"></i>
                                         </button>
                                     </td>
                                     <td>
-                                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#detailModal<?php echo $row['id']; ?>">
-                                            <i class="bi bi-eye"></i> Detail
+                                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#detailModal<?php echo $row['id']; ?>" title="Detail">
+                                            <i class="bi bi-eye"></i>
                                         </button>
                                     </td>
                                 </tr>

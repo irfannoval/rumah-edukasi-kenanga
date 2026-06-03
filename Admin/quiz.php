@@ -55,6 +55,10 @@ $page_title = 'Kelola Quiz';
 include '../includes/header.php';
 ?>
 
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
+
 <style>
 /* ========== RESPONSIVE MOBILE ========== */
 @media (max-width: 768px) {
@@ -217,6 +221,8 @@ include '../includes/header.php';
         </div>
     </div>
 </main>
+    </div>
+</div>
 
 <!-- Modal Create Quiz -->
 <div class="modal fade" id="modalCreateQuiz" tabindex="-1">

@@ -25,6 +25,10 @@ $page_title = 'Quiz';
 include '../includes/header.php';
 ?>
 
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
+
 <style>
 /* ========== RESPONSIVE MOBILE ========== */
 @media (max-width: 768px) {
@@ -214,6 +218,8 @@ include '../includes/header.php';
         <?php endif; ?>
     </div>
 </main>
+    </div>
+</div>
 
 <?php include '../includes/footer.php'; ?>
             

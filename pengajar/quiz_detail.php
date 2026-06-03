@@ -71,6 +71,66 @@ if (isset($_GET['delete_q'])) {
     redirect('pengajar/quiz_detail.php?id=' . $quiz_id);
 }
 
+// Handle CSV import
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['import_csv'])) {
+    require_once '../helpers/QuizImporter.php';
+    
+    // Run migration first
+    require_once '../migrations/add_image_path_to_quiz_questions.php';
+    
+    if (isset($_FILES['csv_file']) && $_FILES['csv_file']['error'] == 0) {
+        $upload_dir = '../uploads/temp/';
+        if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
+        
+        $file_tmp = $_FILES['csv_file']['tmp_name'];
+        $file_name = basename($_FILES['csv_file']['name']);
+        $file_path = $upload_dir . time() . '_' . $file_name;
+        
+        if (move_uploaded_file($file_tmp, $file_path)) {
+            // Parse & import
+            $importer = new QuizImporter($conn, $quiz_id, $pengajar_id);
+            $parsed = $importer->parseCSV($file_path);
+            
+            if ($parsed) {
+                if ($importer->import($parsed)) {
+                    $_SESSION['success'] = "✅ Import berhasil! " . $importer->getSuccessCount() . " soal ditambahkan.";
+                } else {
+                    $_SESSION['error'] = "Import gagal. Periksa error di bawah.";
+                }
+                
+                // Collect errors
+                $errors = $importer->getErrors();
+                if (!empty($errors)) {
+                    $_SESSION['import_errors'] = $errors;
+                }
+            } else {
+                $_SESSION['error'] = "Gagal parse CSV. " . implode(", ", $importer->getErrors());
+            }
+            
+            // Cleanup temp file
+            @unlink($file_path);
+        } else {
+            $_SESSION['error'] = "Gagal upload file";
+        }
+    } else {
+        $_SESSION['error'] = "Silakan pilih file CSV";
+    }
+    
+    redirect('pengajar/quiz_detail.php?id=' . $quiz_id);
+}
+
+// Download template CSV
+if (isset($_GET['download_template'])) {
+    require_once '../helpers/QuizImporter.php';
+    
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="quiz_template_' . date('Y-m-d_H-i-s') . '.csv"');
+    
+    echo "\xEF\xBB\xBF"; // BOM for UTF-8
+    echo QuizImporter::getTemplateCSV();
+    exit;
+}
+
 // Handle publish/unpublish
 if (isset($_GET['publish'])) {
     // Check minimal 1 pertanyaan
@@ -113,6 +173,10 @@ if (isset($_GET['publish'])) {
 $page_title = 'Detail Quiz - ' . $quiz['judul'];
 include '../includes/header.php';
 ?>
+
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
 
 <style>
 /* ========== RESPONSIVE MOBILE ========== */
@@ -198,6 +262,22 @@ include '../includes/header.php';
         </div>
     <?php endif; ?>
 
+    <?php if (isset($_SESSION['import_errors']) && !empty($_SESSION['import_errors'])): ?>
+        <div class="alert alert-warning alert-dismissible fade show animate-fade-in" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            <strong>Peringatan Import:</strong>
+            <ul class="mb-0 mt-2 small">
+                <?php 
+                foreach ($_SESSION['import_errors'] as $error) {
+                    echo "<li>$error</li>";
+                }
+                unset($_SESSION['import_errors']);
+                ?>
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
     <!-- Quiz Info -->
     <div class="modern-card animate-fade-in mb-4">
         <div class="card-body">
@@ -233,9 +313,19 @@ include '../includes/header.php';
     </div>
 
     <!-- Add Question Button -->
-    <button type="button" class="btn btn-modern-primary mb-4" data-bs-toggle="modal" data-bs-target="#modalAddQuestion">
-        <i class="bi bi-plus-circle me-2"></i>Tambah Pertanyaan
-    </button>
+    <div class="mb-4 d-flex gap-2 flex-wrap">
+        <button type="button" class="btn btn-modern-primary" data-bs-toggle="modal" data-bs-target="#modalAddQuestion">
+            <i class="bi bi-plus-circle me-2"></i>Tambah Pertanyaan
+        </button>
+        
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalImportCSV">
+            <i class="bi bi-upload me-2"></i>Import dari CSV/Excel
+        </button>
+        
+        <a href="?id=<?php echo $quiz_id; ?>&download_template=1" class="btn btn-outline-secondary">
+            <i class="bi bi-download me-2"></i>Download Template CSV
+        </a>
+    </div>
 
     <!-- Questions List -->
     <?php 
@@ -369,6 +459,70 @@ include '../includes/header.php';
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" name="add_answer" class="btn btn-modern-primary">
                         <i class="bi bi-check-circle me-1"></i>Tambah
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Import CSV -->
+<div class="modal fade" id="modalImportCSV" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-upload me-2"></i>Import Soal dari CSV/Excel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Format CSV:</strong>
+                        <ul class="mb-0 mt-2 small">
+                            <li><strong>Kolom 1:</strong> Pertanyaan (wajib)</li>
+                            <li><strong>Kolom 2-5:</strong> Jawaban 1-4 (minimal 2 jawaban)</li>
+                            <li><strong>Kolom 6:</strong> Index Jawaban Benar (0, 1, 2, 3...)</li>
+                            <li><strong>Kolom 7:</strong> Tipe (optional: multiple_choice, true_false)</li>
+                            <li><strong>Kolom 8:</strong> Path Gambar (optional)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-file-earmark-spreadsheet me-2"></i>File CSV/Excel</label>
+                        <input type="file" class="form-control" name="csv_file" accept=".csv,.xlsx,.xls" required>
+                        <small class="text-muted d-block mt-2">
+                            💡 Tip: Gunakan template CSV yang sudah disediakan untuk memudahkan pengisian data
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <a href="?id=<?php echo $quiz_id; ?>&download_template=1" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-download me-1"></i>Download Template CSV
+                        </a>
+                    </div>
+
+                    <div class="accordion" id="accordionExample">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample">
+                                    📋 Contoh Format CSV
+                                </button>
+                            </h2>
+                            <div id="collapseExample" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+                                    <pre style="font-size: 0.85rem; background: #f5f5f5; padding: 10px; border-radius: 5px;">Pertanyaan,Jawaban 1,Jawaban 2,Jawaban 3,Jawaban 4,Jawaban Benar,Tipe,Gambar
+"Apa kepanjangan HTML?","Hyper Text Markup Language","High Tech Modern Language","Home Tool Markup Language","","0","multiple_choice",""
+"Ibu kota Indonesia?","Jakarta","Surabaya","Bandung","Medan","0","multiple_choice",""</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" name="import_csv" class="btn btn-modern-primary">
+                        <i class="bi bi-upload me-1"></i>Import Sekarang
                     </button>
                 </div>
             </form>

@@ -1,0 +1,9 @@
+Pertanyaan,Jawaban 1,Jawaban 2,Jawaban 3,Jawaban 4,Jawaban Benar (Index),Tipe (multiple_choice/true_false),Gambar (path)
+"Apa kepanjangan dari HTML?","Hyper Text Markup Language","High Tech Modern Language","Home Tool Markup Language","Home Telecom Module Language","0","multiple_choice",""
+"Apa kepanjangan dari CSS?","Cascading Style Sheets","Computer Science System","Creative Style Sheet","Colorful Style Sheets","0","multiple_choice",""
+"Apa kepanjangan dari PHP?","PHP: Hypertext Preprocessor","Personal Home Page","Professional Home Page","PHP Hypertext Program","0","multiple_choice",""
+"Apa kepanjangan dari SQL?","Structured Query Language","Simple Query Language","Software Query Language","Structured Question Language","0","multiple_choice",""
+"JavaScript digunakan untuk apa?","Membuat interactive website","Styling web pages","Membuat database","Configuring server","0","multiple_choice",""
+"Ibu kota Indonesia?","Jakarta","Surabaya","Bandung","Medan","0","multiple_choice",""
+"Berapa jumlah provinsi di Indonesia?","34","32","35","33","2","multiple_choice",""
+"Siapa penemu listrik?","Thomas Alva Edison","Nikola Tesla","Michael Faraday","Benjamin Franklin","1","multiple_choice",""

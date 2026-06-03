@@ -104,6 +104,10 @@ $page_title = 'Mengerjakan Quiz - ' . $quiz['judul'];
 include '../includes/header.php';
 ?>
 
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
+
 <style>
 /* ========== RESPONSIVE MOBILE ========== */
 @media (max-width: 768px) {
@@ -270,6 +274,8 @@ include '../includes/header.php';
         </form>
     </div>
 </main>
+    </div>
+</div>
 
 <script>
 // Timer

@@ -107,11 +107,6 @@ $role = $_SESSION['role'];
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?php echo $current_page == 'pendaftaran.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/pendaftaran.php">
-                    <i class="bi bi-clipboard-plus"></i>Pendaftaran Saya
-                </a>
-            </li>
-            <li class="nav-item">
                 <a class="nav-link <?php echo $current_page == 'absensi.php' ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>peserta/absensi.php">
                     <i class="bi bi-clipboard-check"></i>Absensi Saya
                 </a>

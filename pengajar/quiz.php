@@ -126,6 +126,10 @@ include '../includes/header.php';
 }
 </style>
 
+<div class="container-fluid">
+    <div class="row">
+        <?php include '../includes/sidebar.php'; ?>
+
 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <!-- Page Header -->
     <div class="page-header animate-fade-in">
@@ -226,6 +230,8 @@ include '../includes/header.php';
         </div>
     </div>
 </main>
+    </div>
+</div>
 
 <!-- Modal Create Quiz -->
 <div class="modal fade" id="modalCreateQuiz" tabindex="-1">
